@@ -1,4 +1,5 @@
 import json
+import os
 import logging
 import re
 import time
@@ -7,7 +8,7 @@ import requests
 from pathlib import Path
 
 # 配置
-API_KEY = "sk-f4a50882f4f44dc8a1126ffc185a72b7"
+API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 API_BASE = "https://api.deepseek.com"
 MODEL_NAME = "deepseek-chat"
 BATCH_SIZE = 10
@@ -83,6 +84,8 @@ def extract_score(content):
 
 def api_request(messages, api_key, api_base, model_name):
     """发送API请求"""
+    if not api_key:
+        raise ValueError("Set DEEPSEEK_API_KEY or provide an API key explicitly.")
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
